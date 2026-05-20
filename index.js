@@ -10,7 +10,7 @@ const path = require('path')
 dns.setServers(["1.1.1.1","8.8.8.8"]);
 
 const app = express();
-const PORT = 4000;
+const PORT =process.env.PORT || 4000;
 
 dotEnv.config();
 
@@ -33,6 +33,6 @@ app.listen(PORT, () => {
     console.log(`Server started and running at ${PORT}`);
 });
 
-app.get('/home', (req, res) => {
+app.get('/', (req, res) => {
     res.send("<h1>WELCOME TO PIZZA DEN</h1>");
 });
