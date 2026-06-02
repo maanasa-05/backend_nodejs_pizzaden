@@ -5,14 +5,17 @@ const vendorRoutes = require('./routes/vendorRoutes');
 const bodyParser = require('body-parser');
 const firmRoutes = require('./routes/firmRoutes');
 const productRoutes =require('./routes/productRoutes')
+const cors = require("cors");
 const dns = require("dns");
 const path = require('path')
 dns.setServers(["1.1.1.1","8.8.8.8"]);
 
 const app = express();
+
 const PORT =process.env.PORT || 4000;
 
 dotEnv.config();
+app.use(cors())
 
 // Increased timeout helps with slow mobile data connections
 mongoose.connect(process.env.MONGO_URI, {
